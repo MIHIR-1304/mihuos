@@ -42,6 +42,7 @@ import {
   getRecentDaysISO,
   getTimeGreeting,
   getTodayISO,
+  resolveAssetUrl,
 } from '../lib/utils';
 
 export const DashboardPage: React.FC = () => {
@@ -287,7 +288,7 @@ export const DashboardPage: React.FC = () => {
             className="relative overflow-hidden rounded-[2px] border border-hairline shadow-editorial bg-espresso min-h-[340px] sm:min-h-[400px] lg:min-h-[430px] flex items-end"
           >
             <motion.img
-              src="/images/hero.jpg"
+              src={resolveAssetUrl('/images/hero.jpg')}
               alt="Sunlit minimalist wooden workspace with journal and espresso"
               style={{ y: heroImageY, scale: heroImageScale }}
               className="absolute inset-0 w-full h-[116%] -top-[8%] object-cover object-center"

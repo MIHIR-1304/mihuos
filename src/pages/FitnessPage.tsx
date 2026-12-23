@@ -36,6 +36,7 @@ import {
   getStartOfWeekISO,
   getTodayISO,
   readFileAsDataUrl,
+  resolveAssetUrl,
 } from '../lib/utils';
 
 export const FitnessPage: React.FC = () => {
@@ -241,7 +242,7 @@ export const FitnessPage: React.FC = () => {
       <Reveal>
         <div className="relative h-48 sm:h-56 overflow-hidden rounded-[2px] border border-hairline bg-charcoal flex items-end">
           <img
-            src="/images/personal.jpg"
+            src={resolveAssetUrl('/images/personal.jpg')}
             alt="Minimalist luxury training sanctuary"
             className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
           />

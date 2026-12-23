@@ -18,7 +18,7 @@ import {
   ConfirmDialog,
   Reveal,
 } from '../components/ui/Primitives';
-import { cn, createId, formatShortDate, readFileAsDataUrl } from '../lib/utils';
+import { cn, createId, formatShortDate, readFileAsDataUrl, resolveAssetUrl } from '../lib/utils';
 
 const STATUS_TONE: Record<VisionStatus, 'olive' | 'brass' | 'neutral'> = {
   Achieved: 'olive',
@@ -203,7 +203,7 @@ export const VisionBoardPage: React.FC = () => {
               >
                 <div className={cn('relative overflow-hidden bg-cream', isWide ? 'h-64 sm:h-72' : 'h-60')}>
                   <img
-                    src={card.image}
+                    src={resolveAssetUrl(card.image)}
                     alt={card.category}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
@@ -277,7 +277,7 @@ export const VisionBoardPage: React.FC = () => {
             {/* Image Preview + Replace */}
             <div className="relative h-56 overflow-hidden rounded-[2px] border border-hairline bg-cream group">
               <img
-                src={selectedCard.image}
+                src={resolveAssetUrl(selectedCard.image)}
                 alt={selectedCard.category}
                 className="w-full h-full object-cover"
               />

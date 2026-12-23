@@ -17,7 +17,7 @@ import {
   StatusPill,
   Reveal,
 } from '../components/ui/Primitives';
-import { cn, createId, formatINR, readFileAsDataUrl } from '../lib/utils';
+import { cn, createId, formatINR, readFileAsDataUrl, resolveAssetUrl } from '../lib/utils';
 
 export const TravelPage: React.FC = () => {
   const { state, updateState, notify, triggerCelebration } = useMihuos();
@@ -135,7 +135,7 @@ export const TravelPage: React.FC = () => {
               >
                 <div className={cn('relative overflow-hidden bg-cream', wide ? 'h-64' : 'h-52')}>
                   <img
-                    src={dest.image}
+                    src={resolveAssetUrl(dest.image)}
                     alt={dest.name}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
@@ -271,7 +271,7 @@ export const TravelPage: React.FC = () => {
         {selected && (
           <div className="space-y-5">
             <div className="relative h-52 overflow-hidden rounded-[2px] border border-hairline bg-cream">
-              <img src={selected.image} alt={selected.name} className="w-full h-full object-cover" />
+              <img src={resolveAssetUrl(selected.image)} alt={selected.name} className="w-full h-full object-cover" />
               <label className="absolute bottom-3 right-3 inline-flex items-center gap-2 px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.14em] rounded-[2px] bg-[#FDFBF7]/95 text-[#242321] border border-[#242321]/20 shadow-editorial cursor-pointer hover:bg-white transition-colors">
                 <ImagePlus className="w-3.5 h-3.5" />
                 Update Photo

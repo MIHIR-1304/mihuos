@@ -24,6 +24,7 @@ import {
   createId,
   formatShortDate,
   readFileAsDataUrl,
+  resolveAssetUrl,
   safeExternalUrl,
 } from '../lib/utils';
 
@@ -490,7 +491,7 @@ export const ProjectsPage: React.FC = () => {
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {project.screenshots.map((img, i) => (
                     <div key={i} className="relative h-24 overflow-hidden rounded-[2px] border border-hairline group">
-                      <img src={img} alt="" className="w-full h-full object-cover" />
+                      <img src={resolveAssetUrl(img)} alt="" className="w-full h-full object-cover" />
                       <button
                         type="button"
                         onClick={() =>

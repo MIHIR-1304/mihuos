@@ -192,3 +192,11 @@ export function safeExternalUrl(url?: string): string | null {
   if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(trimmed)) return `https://${trimmed}`;
   return null;
 }
+
+export function resolveAssetUrl(path?: string): string {
+  if (!path) return '';
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  const clean = path.replace(/^\.?\//, '');
+  const base = import.meta.env.BASE_URL || './';
+  return base.endsWith('/') ? `${base}${clean}` : `${base}/${clean}`;
+}
